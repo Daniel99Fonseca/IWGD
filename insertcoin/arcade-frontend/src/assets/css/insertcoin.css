@@ -1,0 +1,955 @@
+/* ==========================================================================
+   INSERT COIN — folha de estilos principal
+   Estilo: dark gaming neon + painéis translúcidos ("vidro") + retro arcade.
+   Os efeitos de vidro, scanlines e pixel art são imagens PNG (em public/img)
+   aplicadas com background-image; o brilho neon é feito com box-shadow.
+   ========================================================================== */
+
+/* ---------- Base ---------- */
+body {
+    margin: 0;
+    background-color: #07071a;
+    background-image: url("/img/ui/fundo.png");
+    background-repeat: repeat;
+    color: #e8e8ff;
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+}
+
+a {
+    color: #00f0ff;
+}
+
+a:hover {
+    color: #ff2bd6;
+}
+
+h1, h2, h3, h4, h5, h6, .pixel {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+}
+
+.conteudo {
+    padding-top: 28px;
+    padding-bottom: 50px;
+}
+
+.texto-suave {
+    color: #9a9ac0;
+}
+
+.texto-pequeno {
+    font-size: 0.82em;
+}
+
+/* Cores neon para textos */
+.neon-ciano { color: #00f0ff; }
+.neon-magenta { color: #ff2bd6; }
+.neon-amarelo { color: #ffe600; }
+.neon-verde { color: #39ff14; }
+.neon-laranja { color: #ff8a00; }
+.neon-roxo { color: #b78cff; }
+.neon-vermelho { color: #ff3860; }
+
+/* ---------- Painéis de "vidro" ---------- */
+.vidro {
+    background-color: #12122e;
+    background-image: url("/img/ui/vidro.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border: 1px solid #2c2c66;
+    border-radius: 14px;
+    box-shadow: 0 0 24px #04040f;
+    padding: 20px;
+}
+
+.vidro-escuro {
+    background-color: #0c0c22;
+    background-image: url("/img/ui/vidro-escuro.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+/* Bordas neon */
+.borda-ciano { border: 2px solid #00f0ff; box-shadow: 0 0 14px #007a85; }
+.borda-magenta { border: 2px solid #ff2bd6; box-shadow: 0 0 14px #7a1466; }
+.borda-amarela { border: 2px solid #ffe600; box-shadow: 0 0 14px #6b6100; }
+.borda-verde { border: 2px solid #39ff14; box-shadow: 0 0 14px #1a6b0a; }
+
+/* ---------- Títulos ---------- */
+.titulo-pagina {
+    font-size: 2em;
+    color: #ffe600;
+    margin-bottom: 4px;
+}
+
+.titulo-seccao {
+    display: table;   /* ocupa só a largura do texto, mas fica sozinho na linha */
+    font-size: 1.15em;
+    color: #ffe600;
+    border-style: dashed;
+    border-color: #ff2bd6;
+    border-width: 0 0 4px 0;
+    padding-bottom: 6px;
+    margin-bottom: 18px;
+}
+
+/* Texto com "sombra" 3D feita com posicionamento (duas camadas sobrepostas) */
+.texto-3d {
+    position: relative;
+    display: inline-block;
+}
+
+.texto-3d .camada-sombra {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 100%;
+    color: #ff2bd6;
+}
+
+.texto-3d .camada-frente {
+    position: relative;
+    color: #ffe600;
+}
+
+/* ---------- Botões arcade ---------- */
+.btn-arcade {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    font-size: 0.88em;
+    color: #07071a;
+    background-color: #ffe600;
+    border: 4px outset #ffe600;
+    border-radius: 0;
+    padding: 7px 16px;
+}
+
+.btn-arcade:hover {
+    color: #07071a;
+    background-color: #fff27a;
+    box-shadow: 0 0 16px #ffe600;
+}
+
+.btn-arcade:active {
+    border-style: inset;
+}
+
+.btn-arcade[disabled] {
+    color: #2a2a44;
+    background-color: #5a5a78;
+    border-color: #5a5a78;
+    box-shadow: none;
+}
+
+.btn-magenta { color: #ffffff; background-color: #ff2bd6; border-color: #ff2bd6; }
+.btn-magenta:hover { color: #ffffff; background-color: #ff6fe4; box-shadow: 0 0 16px #ff2bd6; }
+
+.btn-ciano { color: #07071a; background-color: #00f0ff; border-color: #00f0ff; }
+.btn-ciano:hover { color: #07071a; background-color: #7af8ff; box-shadow: 0 0 16px #00f0ff; }
+
+.btn-verde { color: #07071a; background-color: #39ff14; border-color: #39ff14; }
+.btn-verde:hover { color: #07071a; background-color: #8dff75; box-shadow: 0 0 16px #39ff14; }
+
+.btn-vermelho { color: #ffffff; background-color: #ff3860; border-color: #ff3860; }
+.btn-vermelho:hover { color: #ffffff; background-color: #ff7590; box-shadow: 0 0 16px #ff3860; }
+
+.btn-escuro { color: #00f0ff; background-color: #0b0b22; border-color: #2c2c66; }
+.btn-escuro:hover { color: #ffe600; background-color: #15153a; box-shadow: 0 0 12px #2c2c66; }
+
+.btn-pequeno {
+    font-size: 0.74em;
+    padding: 3px 9px;
+    border-width: 3px;
+}
+
+.btn-largo {
+    width: 100%;
+}
+
+/* Botão "link" simples (sem fundo) */
+.btn-link-neon {
+    background-color: #07071a;
+    border: 0;
+    padding: 0;
+    color: #00f0ff;
+    font-size: 0.85em;
+}
+
+.btn-link-neon:hover {
+    color: #ff2bd6;
+}
+
+/* ---------- Barra de navegação ---------- */
+.barra-nav {
+    background-color: #0c0c22;
+    background-image: url("/img/ui/vidro-escuro.png");
+    background-size: 100% 100%;
+    border-style: solid;
+    border-color: #ff2bd6;
+    border-width: 0 0 2px 0;
+    box-shadow: 0 0 20px #5c0d4f;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.logo {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.logo img {
+    vertical-align: middle;
+}
+
+.logo-texto {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    font-size: 1.25em;
+    color: #ffe600;
+    vertical-align: middle;
+    margin-left: 6px;
+}
+
+.logo-coin {
+    color: #ff2bd6;
+    margin-left: 8px;
+}
+
+.barra-nav .nav-link {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    font-size: 0.85em;
+    color: #c8c8f0;
+    border-style: solid;
+    border-color: #0c0c22;
+    border-width: 0 0 3px 0;
+    margin: 0 4px;
+}
+
+.barra-nav .nav-link:hover {
+    color: #00f0ff;
+}
+
+.barra-nav .nav-link.active {
+    color: #ffe600;
+    border-color: #ffe600;
+}
+
+.pesquisa-nav {
+    max-width: 230px;
+}
+
+.dropdown-menu {
+    background-color: #0c0c22;
+    border: 2px solid #ff2bd6;
+    border-radius: 0;
+    box-shadow: 0 0 18px #5c0d4f;
+}
+
+.dropdown-item {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: 0.85em;
+    color: #e8e8ff;
+}
+
+.dropdown-item:hover {
+    color: #ffe600;
+    background-color: #2a0b3a;
+}
+
+/* ---------- Banner principal (hero) ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    background-color: #07071a;
+    background-image: url("/img/ui/hero.png");
+    background-size: 100%;
+    background-position: bottom;
+    background-repeat: no-repeat;
+    border: 2px solid #ff2bd6;
+    border-radius: 16px;
+    box-shadow: 0 0 30px #5c0d4f;
+    padding: 56px 40px 150px 40px;
+    margin-bottom: 36px;
+}
+
+.scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("/img/ui/scanlines.png");
+    background-repeat: repeat;
+}
+
+.hero-conteudo {
+    position: relative;
+}
+
+.hero-titulo {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    font-size: 3.4em;
+    margin-bottom: 10px;
+}
+
+.hero-subtitulo {
+    font-size: 1.1em;
+    color: #e8e8ff;
+    max-width: 620px;
+}
+
+.press-start {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    color: #39ff14;
+    font-size: 1.1em;
+}
+
+/* Placar estilo "HI-SCORE" */
+.placar {
+    display: inline-block;
+    text-align: center;
+    background-color: #06061a;
+    border: 2px solid #2c2c66;
+    padding: 8px 14px;
+    margin: 0 10px 10px 0;
+}
+
+.placar-numero {
+    display: block;
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    font-size: 1.5em;
+    color: #39ff14;
+}
+
+.placar-label {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: 0.7em;
+    color: #9a9ac0;
+}
+
+/* ---------- Cartões de jogos ---------- */
+.cartao-jogo {
+    height: 100%;
+    background-color: #0e0e2a;
+    border: 2px solid #23234d;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.cartao-jogo:hover {
+    border-color: #00f0ff;
+    box-shadow: 0 0 18px #007a85;
+}
+
+/* Caixa com proporção 3:4 (truque do padding-top em percentagem) */
+.caixa-capa {
+    position: relative;
+    width: 100%;
+    padding-top: 133%;
+    background-color: #06061a;
+}
+
+.caixa-capa img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.cartao-jogo .info {
+    padding: 10px;
+}
+
+.cartao-jogo .titulo {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    font-size: 0.9em;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.selo {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    font-size: 0.68em;
+    color: #ffffff;
+    background-color: #ff2bd6;
+    border: 2px outset #ff2bd6;
+    padding: 1px 6px;
+}
+
+.selo-direita {
+    left: auto;
+    right: 8px;
+    color: #07071a;
+    background-color: #ffe600;
+    border-color: #ffe600;
+}
+
+/* ---------- Estrelas ---------- */
+.estrelas {
+    display: inline-block;
+    color: #34345e;
+    font-size: 1em;
+    vertical-align: middle;
+}
+
+.estrela {
+    position: relative;
+    display: inline-block;
+}
+
+.estrela-cheia {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    color: #ffe600;
+}
+
+.seletor-estrelas {
+    font-size: 2em;
+}
+
+.seletor-estrelas .estrela {
+    color: #34345e;
+    padding: 0 2px;
+}
+
+.seletor-estrelas .estrela.acesa {
+    color: #ffe600;
+}
+
+/* ---------- Badges e chips ---------- */
+.badge-genero {
+    display: inline-block;
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: 0.72em;
+    font-weight: bold;
+    background-color: #0b0b22;
+    border: 2px solid;
+    padding: 1px 7px;
+    margin: 0 4px 4px 0;
+}
+
+.chip {
+    display: inline-block;
+    font-size: 0.72em;
+    color: #b8b8e0;
+    background-color: #12122e;
+    border: 1px solid #44447a;
+    border-radius: 10px;
+    padding: 1px 8px;
+    margin: 0 4px 4px 0;
+}
+
+.selo-tipo {
+    display: inline-block;
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    font-size: 0.7em;
+    color: #07071a;
+    padding: 2px 7px;
+    margin-right: 6px;
+}
+
+.selo-staff { background-color: #ff3860; color: #ffffff; }
+.selo-estudio { background-color: #00f0ff; color: #07071a; }
+
+/* ---------- Avatares e autores ---------- */
+.avatar {
+    background-color: #0b0b22;
+    border: 2px solid #00f0ff;
+    border-radius: 4px;
+}
+
+.avatar-grande {
+    border: 4px double #ffe600;
+    box-shadow: 0 0 18px #6b6100;
+}
+
+.nome-autor {
+    font-weight: bold;
+    color: #e8e8ff;
+}
+
+.nome-autor:hover {
+    color: #00f0ff;
+}
+
+/* ---------- Publicações (comunidade) ---------- */
+.cartao-publicacao {
+    background-color: #0e0e2a;
+    border: 2px solid #23234d;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+}
+
+.cartao-publicacao:hover {
+    border-color: #ff2bd6;
+}
+
+.cartao-publicacao .titulo {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    font-size: 1.05em;
+    color: #ffffff;
+}
+
+.coluna-votos {
+    width: 50px;
+    text-align: center;
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+}
+
+.btn-voto {
+    width: 34px;
+    height: 28px;
+    font-size: 0.8em;
+    color: #9a9ac0;
+    background-color: #0b0b22;
+    border: 2px solid #33335f;
+    padding: 0;
+}
+
+.btn-voto:hover {
+    color: #ffe600;
+    border-color: #ffe600;
+}
+
+.btn-voto.cima {
+    color: #39ff14;
+    border-color: #39ff14;
+}
+
+.btn-voto.baixo {
+    color: #ff3860;
+    border-color: #ff3860;
+}
+
+.imagem-publicacao {
+    max-width: 100%;
+    border: 2px solid #2c2c66;
+    border-radius: 8px;
+}
+
+.miniatura {
+    width: 90px;
+    height: 70px;
+    border: 2px solid #2c2c66;
+    border-radius: 6px;
+}
+
+.comentario {
+    border-style: solid;
+    border-color: #2c2c66;
+    border-width: 0 0 0 3px;
+    padding: 4px 0 4px 12px;
+    margin-bottom: 14px;
+}
+
+/* ---------- Avaliações ---------- */
+.avaliacao {
+    border-style: dashed;
+    border-color: #2c2c66;
+    border-width: 0 0 1px 0;
+    padding: 14px 0;
+}
+
+.spoiler-oculto {
+    color: #1b1b3a;
+    background-color: #1b1b3a;
+    border-radius: 4px;
+}
+
+.nota-grande {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    font-size: 3em;
+    color: #ffe600;
+}
+
+.barra-distribuicao {
+    height: 10px;
+    background-color: #14143a;
+    border: 1px solid #23234d;
+}
+
+.barra-distribuicao-preenchida {
+    height: 8px;
+    background-color: #ffe600;
+}
+
+/* ---------- Detalhe do jogo ---------- */
+.capa-detalhe {
+    width: 100%;
+    border: 4px double #00f0ff;
+    border-radius: 8px;
+    box-shadow: 0 0 24px #007a85;
+}
+
+.titulo-jogo {
+    font-size: 2.3em;
+    color: #ffffff;
+}
+
+/* ---------- Separadores (tabs) ---------- */
+.separadores {
+    border-style: solid;
+    border-color: #2c2c66;
+    border-width: 0 0 2px 0;
+    margin-bottom: 18px;
+}
+
+.separador {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    font-size: 0.85em;
+    color: #9a9ac0;
+    background-color: #07071a;
+    border-style: solid;
+    border-color: #2c2c66;
+    border-width: 2px 2px 0 2px;
+    padding: 7px 14px;
+    margin-right: 4px;
+}
+
+.separador:hover {
+    color: #00f0ff;
+}
+
+.separador.ativo {
+    color: #07071a;
+    background-color: #ffe600;
+    border-color: #ffe600;
+}
+
+/* Filtros em forma de "pílula" */
+.filtro {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: 0.78em;
+    color: #c8c8f0;
+    background-color: #0b0b22;
+    border: 2px solid #2c2c66;
+    border-radius: 14px;
+    padding: 3px 12px;
+    margin: 0 6px 6px 0;
+}
+
+.filtro:hover {
+    border-color: #00f0ff;
+}
+
+.filtro.ativo {
+    color: #07071a;
+    background-color: #00f0ff;
+    border-color: #00f0ff;
+}
+
+/* ---------- Chat ---------- */
+.caixa-mensagens {
+    height: 440px;
+    overflow: auto;
+    display: flex;
+    flex-flow: column-reverse nowrap;
+    background-color: #06061a;
+    background-image: url("/img/ui/scanlines.png");
+    border: 2px solid #23234d;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.mensagem {
+    margin-bottom: 10px;
+}
+
+.mensagem-propria {
+    text-align: right;
+}
+
+.balao {
+    display: inline-block;
+    max-width: 80%;
+    text-align: left;
+    background-color: #12122e;
+    border: 1px solid #2c2c66;
+    border-radius: 10px;
+    padding: 6px 10px;
+}
+
+.mensagem-propria .balao {
+    background-color: #2a0b3a;
+    border-color: #ff2bd6;
+}
+
+.item-conversa {
+    border: 2px solid #23234d;
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 8px;
+    background-color: #0e0e2a;
+}
+
+.item-conversa:hover {
+    border-color: #00f0ff;
+}
+
+.item-conversa.ativo {
+    border-color: #ffe600;
+    box-shadow: 0 0 12px #6b6100;
+}
+
+/* ---------- Salas ---------- */
+.cartao-sala {
+    height: 100%;
+    background-color: #0e0e2a;
+    border-style: solid;
+    border-color: #23234d;
+    border-width: 2px 2px 2px 6px;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.cartao-sala:hover {
+    box-shadow: 0 0 16px #2c2c66;
+}
+
+/* ---------- Géneros ---------- */
+.cartao-genero {
+    height: 100%;
+    text-align: center;
+    background-color: #0e0e2a;
+    border: 2px solid;
+    border-radius: 12px;
+    padding: 18px 10px;
+}
+
+.cartao-genero:hover {
+    background-color: #17173d;
+}
+
+.icone-genero {
+    font-size: 2.4em;
+}
+
+/* ---------- Eventos ---------- */
+.cartao-evento {
+    height: 100%;
+    background-color: #0e0e2a;
+    border: 2px solid #23234d;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.cartao-evento:hover {
+    border-color: #ffe600;
+    box-shadow: 0 0 16px #6b6100;
+}
+
+.banner-evento {
+    width: 100%;
+    border-style: solid;
+    border-color: #23234d;
+    border-width: 0 0 2px 0;
+}
+
+.banner-detalhe {
+    width: 100%;
+    height: 320px;
+}
+
+.data-evento {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    color: #39ff14;
+    font-size: 0.85em;
+}
+
+/* Contagem decrescente */
+.bloco-contagem {
+    display: inline-block;
+    text-align: center;
+    background-color: #06061a;
+    border: 2px solid #39ff14;
+    box-shadow: 0 0 12px #1a6b0a;
+    padding: 6px 10px;
+    margin: 0 6px 6px 0;
+}
+
+.numero-contagem {
+    display: block;
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    font-size: 1.6em;
+    color: #39ff14;
+}
+
+.legenda-contagem {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: 0.65em;
+    color: #9a9ac0;
+}
+
+/* ---------- Slideshow (promoções) ---------- */
+.slideshow {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #ffe600;
+    border-radius: 16px;
+    box-shadow: 0 0 26px #6b6100;
+    margin-bottom: 36px;
+}
+
+.slideshow .capa-slide {
+    width: 100%;
+    border: 4px double #ffe600;
+}
+
+.pontos-slide {
+    text-align: center;
+}
+
+.ponto-slide {
+    width: 14px;
+    height: 14px;
+    background-color: #2c2c66;
+    border: 2px solid #07071a;
+    margin: 0 3px;
+    padding: 0;
+}
+
+.ponto-slide.ativo {
+    background-color: #ffe600;
+}
+
+/* ---------- Formulários ---------- */
+.form-control,
+.form-select {
+    color: #e8e8ff;
+    background-color: #0b0b22;
+    border: 2px solid #2c2c66;
+    border-radius: 0;
+}
+
+.form-label,
+.rotulo {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: 0.82em;
+    font-weight: bold;
+    color: #00f0ff;
+}
+
+.aviso-linguagem {
+    color: #ff3860;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+.lista-verificacao {
+    background-color: #0b0b22;
+    border: 2px solid #2c2c66;
+    padding: 8px 12px;
+    height: 150px;
+    overflow: auto;
+}
+
+/* ---------- Janelas modais (reactstrap) ---------- */
+.modal-content {
+    background-color: #0c0c22;
+    background-image: url("/img/ui/vidro-escuro.png");
+    background-size: 100% 100%;
+    border: 2px solid #00f0ff;
+    border-radius: 12px;
+    box-shadow: 0 0 30px #006e78;
+}
+
+.modal-header {
+    border-style: dashed;
+    border-color: #2c2c66;
+    border-width: 0 0 2px 0;
+}
+
+.modal-title {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    color: #ffe600;
+}
+
+/* ---------- Tabelas (painel de administração) ---------- */
+.tabela-admin td,
+.tabela-admin th {
+    vertical-align: middle;
+    font-size: 0.88em;
+    color: #e8e8ff;
+    background-color: #0e0e2a;
+    border-color: #23234d;
+}
+
+.tabela-admin th {
+    font-family: "Lucida Console", "Courier New", monospace;
+    color: #00f0ff;
+}
+
+/* ---------- Mensagens de estado ---------- */
+.ecra-mensagem {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.ecra-mensagem img {
+    margin-bottom: 18px;
+}
+
+.game-over {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: bold;
+    font-size: 3.2em;
+    color: #ff3860;
+}
+
+.alerta-neon {
+    font-size: 0.9em;
+    background-color: #12122e;
+    border: 2px solid #39ff14;
+    color: #39ff14;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+}
+
+.alerta-erro {
+    border-color: #ff3860;
+    color: #ff3860;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+    background-color: #0c0c22;
+    background-image: url("/img/ui/vidro-escuro.png");
+    background-size: 100% 100%;
+    border-style: solid;
+    border-color: #ff2bd6;
+    border-width: 2px 0 0 0;
+    color: #9a9ac0;
+    font-size: 0.85em;
+    padding: 30px 0;
+    margin-top: 40px;
+}
+
+.rodape h6 {
+    color: #ffe600;
+}
+
+.rodape ul {
+    list-style-type: none;
+    padding: 0;
+}

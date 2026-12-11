@@ -1,0 +1,65 @@
+CAPAS DOS JOGOS — INSERT COIN
+=============================
+
+Coloca nesta pasta a capa de cada jogo com o nome exato indicado abaixo
+(extensão .jpg, .jpeg, .png, .webp ou .avif). Proporção ideal: 3:4 (vertical),
+por exemplo 600x800 px.
+
+Depois executa, na pasta do projeto e com o venv ativo:
+
+    python manage.py shell -c "exec(open('atualizar_capas.py', encoding='utf-8').read())"
+
+(ou volta a correr o dados_exemplo.py, que também associa as capas que encontrar).
+
+Os jogos sem capa mostram a imagem default.png ("INSERT COIN / SEM CAPA").
+As capas dos jogos fictícios dos estúdios (neon-drift, crypt-of-bytes,
+skyline-siege, lagoon-tales, pixel-pugilists) já estão incluídas.
+
+Nomes dos ficheiros (46 jogos reais):
+
+among-us
+astro-bot
+baldurs-gate-3
+balatro
+black-myth-wukong
+celeste
+clair-obscur-expedition-33
+counter-strike-2
+cyberpunk-2077
+dead-cells
+ea-sports-fc-25
+elden-ring
+final-fantasy-vii-rebirth
+fortnite
+forza-horizon-5
+god-of-war-ragnarok
+gran-turismo-7
+hades
+hades-ii
+helldivers-2
+hollow-knight
+hollow-knight-silksong
+kingdom-come-deliverance-ii
+league-of-legends
+lethal-company
+mario-kart-world
+minecraft
+monster-hunter-wilds
+persona-5-royal
+portal-2
+red-dead-redemption-2
+resident-evil-4
+rocket-league
+sekiro-shadows-die-twice
+sid-meiers-civilization-vi
+silent-hill-2
+split-fiction
+stardew-valley
+street-fighter-6
+super-mario-bros-wonder
+tekken-8
+terraria
+tetris-effect-connected
+the-legend-of-zelda-tears-of-the-kingdom
+the-witcher-3-wild-hunt
+valorant

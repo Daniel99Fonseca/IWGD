@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Relatório — INSERT COIN</title>
+<style>
+    @page { size: A4; margin: 16mm 17mm 15mm 17mm; }
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1d1d2b; margin: 0; }
+    h1, h2, h3 { font-family: "Consolas", "Courier New", monospace; color: #14142b; }
+    h2 { font-size: 12.5pt; margin: 12px 0 5px 0; padding-bottom: 3px; border-bottom: 2px solid #e0137f; }
+    h2 .num { color: #e0137f; }
+    h3 { font-size: 10pt; margin: 8px 0 3px 0; }
+    p { margin: 3px 0 5px 0; text-align: justify; }
+    ul { margin: 2px 0 5px 0; padding-left: 16px; }
+    li { margin-bottom: 2px; }
+    code, pre { font-family: "Consolas", "Courier New", monospace; }
+    code { font-size: 8.6pt; background: #f1f0f7; padding: 0 3px; border-radius: 3px; }
+    pre { font-size: 7.9pt; line-height: 1.3; background: #12122e; color: #e8e8ff; padding: 6px 9px; border-radius: 5px;
+          border-left: 4px solid #e0137f; margin: 4px 0 6px 0; white-space: pre-wrap; }
+    pre .c { color: #8f8fbf; }
+    pre .k { color: #ffd84d; }
+    table { width: 100%; border-collapse: collapse; margin: 4px 0 6px 0; }
+    th, td { border: 1px solid #c9c8dd; padding: 4px 6px; vertical-align: top; text-align: left; }
+    th { background: #12122e; color: #ffe600; font-family: "Consolas", monospace; font-size: 8.8pt; }
+    td:first-child { width: 17%; font-weight: 600; }
+    .duas { display: flex; gap: 10px; }
+    .duas > div { flex: 1; }
+    figure { margin: 4px 0 6px 0; }
+    figure img { width: 100%; border: 1px solid #12122e; border-radius: 4px; display: block; }
+    figcaption { font-size: 7.8pt; color: #555; text-align: center; margin-top: 2px; }
+    pre, table, figure, li { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+    .quebra { page-break-before: always; break-before: page; }
+
+    /* ---------- capa ---------- */
+    .capa { height: 262mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .capa img.moeda { width: 72px; image-rendering: pixelated; }
+    .capa .uc { font-size: 11pt; letter-spacing: 1px; color: #555; margin-top: 20px; }
+    .capa h1 { font-size: 36pt; margin: 18px 0 0 0; color: #14142b; }
+    .capa h1 span { color: #e0137f; }
+    .capa .sub { font-size: 13pt; color: #333; margin: 6px 0 40px 0; }
+    .capa .tipo { font-family: "Consolas", monospace; font-size: 12pt; background: #12122e; color: #ffe600; padding: 6px 16px; border-radius: 4px; }
+    .capa table { width: 60%; margin-top: 46px; font-size: 11pt; }
+    .capa td, .capa th { padding: 7px 10px; }
+    .capa td:first-child { width: auto; font-weight: normal; }
+    .capa .rodape { margin-top: 60px; color: #555; font-size: 10pt; }
+</style>
+</head>
+<body>
+
+<!-- ===================== CAPA ===================== -->
+<section class="capa">
+    <img class="moeda" src="img/moeda-1.png" alt="">
+    <div class="uc">INTERFACES WEB PARA GESTÃO DE DADOS · 2026/27</div>
+    <h1>INSERT <span>COIN</span></h1>
+    <div class="sub">Comunidade de jogadores</div>
+    <div class="tipo">RELATÓRIO DO PROJETO FINAL</div>
+    <table>
+        <tr><th>Número</th><th>Nome</th></tr>
+        <tr><td>125158</td><td>Daniel Fonseca</td></tr>
+        <tr><td>130665</td><td>João Filipe</td></tr>
+        <tr><td>131658</td><td>Guilherme Pires</td></tr>
+    </table>
+    <div class="rodape">ISCTE — Instituto Universitário de Lisboa · dezembro de 2026</div>
+</section>
+
+<!-- ===================== CONTEÚDO (máx. 3 páginas) ===================== -->
+<section class="quebra">
+<h2><span class="num">1.</span> Tema e funcionalidades principais</h2>
+<p>
+    O <b>INSERT COIN</b> (proposto inicialmente como <i>P.L.A.Y. — Players Lobby And Yapping</i>) é uma comunidade
+    de jogadores que junta três ideias: um <b>catálogo de jogos</b> organizado por géneros e plataformas (estrutura
+    inspirada na Steam), o <b>registo pessoal</b> do que cada jogador quer jogar, está a jogar ou já jogou, com
+    avaliações de 1 a 5 estrelas (experiência inspirada no Backloggd), e uma <b>componente social</b> com publicações
+    votadas, comentários e salas de conversa (inspirada no Reddit). A identidade visual mistura <i>dark gaming</i>
+    neon, painéis translúcidos ("vidro") e estética arcade / pixel art. O site tem quatro tipos de utilizador:
+</p>
+<table>
+    <tr><th>Utilizador</th><th>Funcionalidades</th></tr>
+    <tr><td>Visitante</td><td>Catálogo com pesquisa, filtros (género, plataforma, lançados / em breve) e ordenação;
+        página de cada jogo com média, distribuição das notas, avaliações e jogos relacionados; secções de género;
+        leitura de publicações e salas públicas; eventos com contagem decrescente; perfis públicos.</td></tr>
+    <tr><td>Jogador registado</td><td>Perfil com avatar (carregamento de imagem) e biografia; coleção com estados
+        <i>Quero jogar / A jogar / Jogado</i>; avaliações com aviso de spoiler e "gostos"; publicações (discussão ou
+        procura de grupo) com imagem, comentários e votos ▲▼; mensagens em salas públicas (atualizadas a cada 3 s) e
+        conversas privadas; criação de salas; inscrição em eventos; denúncia de conteúdos.</td></tr>
+    <tr><td>Estúdio</td><td>Regista-se e fica a aguardar aprovação. Depois de aprovado: sugere jogos (ficam pendentes),
+        edita-os e carrega as capas; <b>promove</b> um jogo na secção de um dos seus géneros durante um período
+        (slideshow no topo do género e da página inicial); publica <i>atualizações oficiais</i>; anuncia eventos
+        com banner (torneios, lançamentos, lives); tem uma página pública.</td></tr>
+    <tr><td>Administrador</td><td>Aprova / rejeita os jogos sugeridos e gere todo o catálogo; gere géneros (com cor
+        neon e ícone) e plataformas; aprova estúdios; suspende, promove ou apaga contas; publica anúncios; modera as
+        denúncias (remove o conteúdo ou rejeita a denúncia); apaga salas, mensagens, comentários e avaliações.</td></tr>
+</table>
+
+<div class="duas">
+    <figure><img src="img/home.jpg" alt=""><figcaption>Página inicial (visitante)</figcaption></figure>
+    <figure><img src="img/jogo.jpg" alt=""><figcaption>Página de um jogo</figcaption></figure>
+    <figure><img src="img/admin.jpg" alt=""><figcaption>Moderação de denúncias</figcaption></figure>
+</div>
+
+<h2><span class="num">2.</span> Modelos de dados e relações</h2>
+<p>A aplicação Django <code>arcade</code> tem 17 modelos, além do <code>User</code> do Django:</p>
+<ul>
+    <li><b>Perfil</b> (tipo, avatar, bio) e <b>Estudio</b> (nome, logótipo, website, <code>aprovado</code>): ambos
+        <code>OneToOneField</code> com <code>User</code>.</li>
+    <li><b>Jogo</b>: <code>ManyToManyField</code> com <b>Genero</b> (cor neon, ícone) e com <b>Plataforma</b>;
+        <code>ForeignKey</code> opcional para <b>Estudio</b>; estado <i>pendente / aprovado / rejeitado</i>.</li>
+    <li><b>JogoFavorito</b> (User–Jogo + estado), <b>Avaliacao</b> (User–Jogo + nota, texto, spoiler) e
+        <b>GostoAvaliacao</b> (User–Avaliacao).</li>
+    <li><b>Publicacao</b> (autor, tipo, imagem; jogo e género opcionais), <b>Comentario</b> e <b>Voto</b> (+1/−1).</li>
+    <li><b>Chat</b> (sala pública ou conversa privada; género e jogo opcionais; <code>ManyToManyField</code>
+        <i>participantes</i>) e <b>Mensagem</b>.</li>
+    <li><b>EventoJogo</b> (jogo, estúdio organizador, data, vagas, banner) com <b>Inscricao</b>; <b>Promocao</b>
+        (jogo promovido num género, entre duas datas).</li>
+    <li><b>Denuncia</b>: autor, motivo e exatamente um alvo entre quatro <code>ForeignKey</code> (publicação,
+        comentário, avaliação ou mensagem) com <code>on_delete=SET_NULL</code>, para manter o histórico depois de o
+        conteúdo ser removido.</li>
+</ul>
+<p>
+    Cumprem-se as relações da proposta: um jogo tem vários géneros, um jogador tem vários favoritos, um estúdio tem
+    vários jogos e um género tem várias salas. Os dados derivados são métodos dos modelos (<code>media_avaliacoes</code>,
+    <code>distribuicao_notas</code>, <code>pontuacao</code>, <code>vagas_restantes</code>, <code>ativa</code>,
+    <code>comecou</code>...) incluídos nos <code>fields</code> dos <code>ModelSerializer</code>, pelo que o frontend
+    recebe a informação já calculada.
+</p>
+</section>
+
+<section>
+<h2><span class="num">3.</span> Pontos fortes e código relevante</h2>
+
+<h3>API REST com permissões por tipo de utilizador</h3>
+<p>
+    O backend tem cerca de 50 <i>endpoints</i> em <i>function views</i> com <code>@api_view</code>, autenticação por
+    sessão (<code>authenticate</code>, <code>login</code>, <code>logout</code>) e proteção CSRF. Funções auxiliares
+    (<code>e_admin</code>, <code>obter_estudio_aprovado</code>, <code>pode_gerir_jogo</code>) concentram as regras de
+    cada tipo de utilizador. Por exemplo, ao criar uma publicação:
+</p>
+<pre><span class="k">if</span> tipo == 'anuncio' <span class="k">and not</span> e_admin(request.user):
+    <span class="k">return</span> Response({'msg': 'Só a administração pode publicar anúncios.'}, status=status.HTTP_403_FORBIDDEN)
+<span class="k">if</span> tipo == 'atualizacao':
+    estudio = obter_estudio_aprovado(request.user)
+    <span class="k">if</span> estudio <span class="k">is</span> None <span class="k">or</span> jogo <span class="k">is</span> None <span class="k">or</span> jogo.estudio != estudio:   <span class="c"># só o estúdio do jogo</span>
+        <span class="k">return</span> Response({'msg': 'Só o estúdio do jogo pode publicar atualizações oficiais.'}, status=...)
+publicacao = serializer.save(autor=request.user)</pre>
+<p>
+    Na moderação, "remover conteúdo" marca como resolvidas todas as denúncias sobre o mesmo alvo e só depois o apaga;
+    graças ao <code>SET_NULL</code> o histórico fica disponível no painel de administração.
+</p>
+
+<h3>Contexto do utilizador e rotas protegidas</h3>
+<p>
+    O <code>UserProvider</code> (<code>createContext</code> / <code>useContext</code>) guarda o utilizador da sessão e
+    verifica-a ao abrir o site. O <code>SiteRoutes</code> decide o que cada tipo de utilizador vê; os detalhes
+    (jogo, publicação, sala, evento, perfil) recebem o identificador através do <code>state</code> do
+    <code>useNavigate</code> / <code>useLocation</code>:
+</p>
+<pre>&lt;Route path="/perfil" element={user ? &lt;Perfil/&gt; : &lt;MensagemLogin/&gt;}/&gt;
+&lt;Route path="/administracao" element={!user ? &lt;MensagemLogin/&gt; :
+       (user.is_staff ? &lt;PainelAdmin/&gt; : &lt;SemPermissao texto="..."/&gt;)}/&gt;
+<span class="c">// num cartão de jogo:</span>  onClick={() =&gt; navigate("/jogo", {state: {id: jogo.id}})}</pre>
+
+<h3>Chat quase em tempo real</h3>
+<p>
+    As mensagens são pedidas a cada 3 segundos com <code>setInterval</code> dentro de um <code>useEffect</code> (com
+    <i>cleanup</i>). A caixa usa <code>display: flex; flex-flow: column-reverse</code>, por isso fica sempre
+    "encostada" à mensagem mais recente sem código adicional.
+</p>
+<pre>useEffect(() =&gt; {
+    <span class="k">const</span> carregar = () =&gt; axios.get(API + 'chat/' + chatId + '/mensagens', comSessao)
+                                .then(res =&gt; setMensagens(res.data));
+    carregar();
+    <span class="k">const</span> intervalo = setInterval(carregar, 3000);
+    <span class="k">return</span> () =&gt; { clearInterval(intervalo); };
+}, [chatId]);</pre>
+
+<h3>Formulários, imagens e conteúdos da comunidade</h3>
+<ul>
+    <li>Carregamento de imagens (avatar, capas, logótipos, banners e imagens das publicações) com pedidos
+        <code>multipart/form-data</code>, <code>X-CSRFToken</code> e pré-visualização com
+        <code>URL.createObjectURL</code>, como no exemplo do perfil com imagem.</li>
+    <li>Filtro de linguagem ofensiva em tempo real com <code>includes()</code>, que desativa o botão de envio em
+        publicações, comentários, mensagens, avaliações e biografias.</li>
+    <li>Contagem decrescente dos eventos com objetos <code>Date</code> e <code>Math.floor</code>; slideshow das
+        promoções com um array, um índice e um temporizador; "continua de onde ficaste" guardado na
+        <code>localStorage</code>; datas formatadas com <code>moment</code>.</li>
+    <li>Componentes reutilizáveis (cartões de jogo, publicação, sala e evento; estrelas; votos; denúncia em janela
+        modal do reactstrap; formulário de jogo partilhado pelo estúdio e pelo administrador).</li>
+</ul>
+
+</section>
+
+<section>
+<h3>Aspeto gráfico apenas com a matéria lecionada</h3>
+<p>
+    O estilo foi feito só com propriedades CSS dos slides, complementadas por classes utilitárias do Bootstrap:
+</p>
+<ul>
+    <li><b>Vidro</b>: imagem PNG translúcida em <code>background-image</code> com <code>background-size: 100% 100%</code>;
+        <b>neon</b>: <code>box-shadow</code> e bordas de cor viva; <b>scanlines</b>: PNG sobreposto com
+        <code>position: absolute</code>.</li>
+    <li><b>Botões arcade</b>: <code>border: 4px outset</code>, que passa a <code>inset</code> em <code>:active</code>
+        (efeito de botão a ser premido); <b>título 3D</b>: duas camadas do mesmo texto deslocadas com
+        <code>position: absolute</code>.</li>
+    <li><b>Meias estrelas</b>: estrela amarela por cima da cinzenta, com <code>width</code> em % e
+        <code>overflow: hidden</code>; <b>capas 3:4</b>: caixa com <code>padding-top: 133%</code>.</li>
+    <li><b>Texto a piscar</b> ("PRESS START") e <b>moeda a rodar</b> no logótipo: <code>setInterval</code> que alterna
+        a classe <code>opacity-0</code> do Bootstrap ou troca a imagem.</li>
+    <li>Página 404 "GAME OVER — CONTINUE?" com contagem decrescente que volta ao início; layout responsivo com a
+        grelha do reactstrap (<code>Container</code>, <code>Row</code>, <code>Col</code>).</li>
+</ul>
+<p>
+    Todas as imagens da interface (fundo, vidro, scanlines, banner, moeda, sprites, avatares, banners dos eventos e
+    capas dos jogos fictícios) são originais, em pixel art, criadas para o projeto.
+</p>
+
+<h3>Dados de exemplo realistas</h3>
+<p>
+    O script <code>dados_exemplo.py</code> (executado na <i>shell</i> do Django) repõe a base de dados com 16 contas
+    (administrador, 12 jogadores e 3 estúdios, um deles por aprovar), 16 géneros, 8 plataformas, 46 jogos reais e 4
+    fictícios, 78 avaliações, 19 publicações com comentários e votos, 11 salas com mensagens, conversas privadas,
+    9 eventos, promoções e denúncias por resolver. As capas dos jogos reais são associadas automaticamente quando
+    as imagens são colocadas em <code>arcade/media/capas</code> (script <code>atualizar_capas.py</code>).
+</p>
+
+<h2><span class="num">4.</span> Bibliotecas e instalação</h2>
+<p>
+    Foram usadas apenas as bibliotecas apresentadas nas aulas: Django, Django REST Framework e django-cors-headers
+    no backend; React com Vite, react-router-dom, axios, Bootstrap, reactstrap e moment no frontend. A única
+    dependência adicional é o <b>Pillow</b>, que o Django exige para os campos <code>ImageField</code> (avatares,
+    capas, logótipos e banners).
+</p>
+<pre><span class="c"># backend (pasta insertcoin)</span>
+python -m venv venv
+venv\Scripts\activate
+pip install django djangorestframework django-cors-headers pillow
+python manage.py migrate          <span class="c"># a base de dados entregue já está povoada</span>
+python manage.py runserver
+
+<span class="c"># frontend (pasta insertcoin/arcade-frontend)</span>
+npm install                       <span class="c"># react-router-dom, axios, bootstrap, reactstrap, moment</span>
+npm run dev                       <span class="c"># abrir http://localhost:5173</span></pre>
+<table>
+    <tr><th>Conta de teste</th><th>Utilizador / password</th></tr>
+    <tr><td>Administrador</td><td><code>admin</code> / <code>admin123</code></td></tr>
+    <tr><td>Jogador</td><td><code>pixel_ana</code>, <code>sofia_souls</code>, <code>bruno_fps</code>... / <code>12345</code></td></tr>
+    <tr><td>Estúdio</td><td><code>neonforge</code>, <code>pixellagoon</code> (aprovados), <code>bytebrawlers</code> (por aprovar) / <code>12345</code></td></tr>
+</table>
+</section>
+
+</body>
+</html>
